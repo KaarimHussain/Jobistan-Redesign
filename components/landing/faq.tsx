@@ -7,17 +7,17 @@ import { cn } from "@/components/ui/button"; // Reusing cn from button or utils
 // Simple Accordion Item Component
 function AccordionItem({ question, answer, isOpen, onClick }: { question: string, answer: string, isOpen: boolean, onClick: () => void }) {
     return (
-        <div className="border border-gray-200 rounded-xl overflow-hidden bg-white transition-all duration-200">
+        <div className="border border-border rounded-xl overflow-hidden bg-card transition-all duration-200">
             <button
                 onClick={onClick}
-                className="flex items-center justify-between w-full p-6 text-left font-bold text-gray-900 hover:bg-gray-50 transition-colors"
+                className="flex items-center justify-between w-full p-6 text-left font-bold text-foreground hover:bg-muted/50 transition-colors"
             >
                 <span className="text-lg">{question}</span>
-                {isOpen ? <ChevronUp className="w-5 h-5 text-gray-500" /> : <ChevronDown className="w-5 h-5 text-gray-500" />}
+                {isOpen ? <ChevronUp className="w-5 h-5 text-muted-foreground" /> : <ChevronDown className="w-5 h-5 text-muted-foreground" />}
             </button>
             <div
                 className={cn(
-                    "px-6 text-gray-600 overflow-hidden transition-all duration-300 ease-in-out",
+                    "px-6 text-muted-foreground overflow-hidden transition-all duration-300 ease-in-out",
                     isOpen ? "max-h-48 pb-6 opacity-100" : "max-h-0 opacity-0"
                 )}
             >
@@ -50,9 +50,9 @@ export function FAQ() {
     };
 
     return (
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-background">
             <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-                <h2 className="text-3xl font-bold text-center mb-12">Questions? We have answers.</h2>
+                <h2 className="text-3xl font-bold text-center mb-12 text-foreground">Questions? We have answers.</h2>
                 <div className="space-y-4">
                     {faqs.map((faq, index) => (
                         <AccordionItem

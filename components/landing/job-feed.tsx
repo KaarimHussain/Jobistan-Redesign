@@ -42,12 +42,12 @@ export function JobFeed() {
     ];
 
     return (
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-muted/30">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="flex justify-between items-end mb-12">
                     <div>
-                        <h2 className="text-3xl font-bold text-gray-900 mb-2">Trending Roles Right Now</h2>
-                        <p className="text-gray-600">Fresh opportunities added every hour.</p>
+                        <h2 className="text-3xl font-bold text-foreground mb-2">Trending Roles Right Now</h2>
+                        <p className="text-muted-foreground">Fresh opportunities added every hour.</p>
                     </div>
                     <Button variant="link" className="text-brand-primary hidden md:inline-flex">
                         View all jobs &rarr;
@@ -56,35 +56,35 @@ export function JobFeed() {
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {jobs.map((job, index) => (
-                        <div key={index} className="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-lg hover:border-brand-primary/30 transition-all cursor-pointer group relative overflow-hidden">
+                        <div key={index} className="bg-card p-6 rounded-xl border border-border hover:shadow-lg hover:border-brand-primary/30 transition-all cursor-pointer group relative overflow-hidden">
                             {job.urgent && (
-                                <div className="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-bl-lg">
+                                <div className="absolute top-0 right-0 bg-destructive text-white text-xs font-bold px-2 py-1 rounded-bl-lg">
                                     URGENT
                                 </div>
                             )}
                             <div className="mb-4">
-                                <h3 className="font-bold text-lg text-gray-900 group-hover:text-brand-primary transition-colors">{job.role}</h3>
-                                <p className="text-sm text-gray-500">{job.company}</p>
+                                <h3 className="font-bold text-lg text-foreground group-hover:text-brand-primary transition-colors">{job.role}</h3>
+                                <p className="text-sm text-muted-foreground">{job.company}</p>
                             </div>
 
                             <div className="space-y-2 mb-6">
-                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                    <MapPin className="w-4 h-4 text-gray-400" />
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <MapPin className="w-4 h-4 text-muted-foreground/70" />
                                     {job.location}
                                 </div>
-                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                    <DollarSign className="w-4 h-4 text-gray-400" />
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <DollarSign className="w-4 h-4 text-muted-foreground/70" />
                                     {job.salary}
                                 </div>
-                                <div className="flex items-center gap-2 text-sm text-gray-600">
-                                    <Clock className="w-4 h-4 text-gray-400" />
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <Clock className="w-4 h-4 text-muted-foreground/70" />
                                     {job.posted}
                                 </div>
                             </div>
 
                             <div className="flex flex-wrap gap-2">
                                 {job.tags.map(tag => (
-                                    <span key={tag} className="text-xs font-medium bg-gray-100 text-gray-600 px-2.5 py-1 rounded-full">
+                                    <span key={tag} className="text-xs font-medium bg-muted text-muted-foreground px-2.5 py-1 rounded-full">
                                         {tag}
                                     </span>
                                 ))}

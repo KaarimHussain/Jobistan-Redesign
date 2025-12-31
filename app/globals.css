@@ -1,14 +1,19 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+* {
+  font-family: "Inter", sans-serif;
+}
+
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
 }
+
 
 @custom-variant dark (&:is(.dark *));
 

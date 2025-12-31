@@ -1,53 +1,91 @@
 import Link from "next/link";
-import { Twitter, Linkedin, Github } from "lucide-react";
+import { Twitter, Linkedin, Github, Facebook, Instagram } from "lucide-react";
 
 export function Footer() {
     return (
-        <footer className="bg-gray-900 text-white py-16 border-t border-gray-800">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="grid md:grid-cols-4 gap-12 mb-12">
-                    <div className="col-span-1 md:col-span-2">
-                        <h2 className="text-2xl font-bold mb-4 text-white">Jobistan</h2>
-                        <p className="text-gray-400 max-w-sm mb-6">
-                            The first global job board dedicated to connecting high-potential junior talent with verified tech companies.
-                        </p>
-                        <div className="flex gap-4">
-                            <Link href="#" className="p-2 bg-gray-800 rounded-full hover:bg-brand-primary transition-colors">
-                                <Twitter className="w-5 h-5" />
-                            </Link>
-                            <Link href="#" className="p-2 bg-gray-800 rounded-full hover:bg-brand-primary transition-colors">
-                                <Linkedin className="w-5 h-5" />
-                            </Link>
-                            <Link href="#" className="p-2 bg-gray-800 rounded-full hover:bg-brand-primary transition-colors">
-                                <Github className="w-5 h-5" />
-                            </Link>
-                        </div>
-                    </div>
+        <footer className="bg-muted/20 border-t border-border pt-20 pb-8 overflow-hidden">
+            <div className="container mx-auto px-4 md:px-6 relative z-10">
 
+                {/* Links Section */}
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-8 mb-16 text-sm">
                     <div>
-                        <h3 className="font-bold mb-6">Platform</h3>
-                        <ul className="space-y-4 text-gray-400">
-                            <li><Link href="#" className="hover:text-white transition-colors">For Employers</Link></li>
-                            <li><Link href="#" className="hover:text-white transition-colors">Pricing</Link></li>
-                            <li><Link href="#" className="hover:text-white transition-colors">Success Stories</Link></li>
-                            <li><Link href="#" className="hover:text-white transition-colors">Talent Collective</Link></li>
+                        <h4 className="font-bold text-brand-secondary dark:text-foreground mb-6 flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
+                            For Candidates
+                        </h4>
+                        <ul className="space-y-3 text-muted-foreground">
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Browse Jobs</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Talent Collective</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Success Stories</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Salary Guide</Link></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h3 className="font-bold mb-6">Support</h3>
-                        <ul className="space-y-4 text-gray-400">
-                            <li><Link href="#" className="hover:text-white transition-colors">Help Center</Link></li>
-                            <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
-                            <li><Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-                            <li><Link href="#" className="hover:text-white transition-colors">Contact Us</Link></li>
+                        <h4 className="font-bold text-brand-secondary dark:text-foreground mb-6 flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
+                            For Employers
+                        </h4>
+                        <ul className="space-y-3 text-muted-foreground">
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Post a Job</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Browse Talent</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Pricing</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Hiring Guide</Link></li>
+                        </ul>
+                    </div>
+
+                    {/* New Resources Column */}
+                    <div>
+                        <h4 className="font-bold text-brand-secondary dark:text-foreground mb-6 flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
+                            Resources
+                        </h4>
+                        <ul className="space-y-3 text-muted-foreground">
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Career Blog</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Developer Forum</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">API Documentation</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Community Guidelines</Link></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 className="font-bold text-brand-secondary dark:text-foreground mb-6 flex items-center gap-2">
+                            <span className="w-2 h-2 rounded-full bg-brand-primary"></span>
+                            Support
+                        </h4>
+                        <ul className="space-y-3 text-muted-foreground">
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Help Center</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Terms of Service</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Privacy Policy</Link></li>
+                            <li><Link href="#" className="hover:text-brand-primary transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
                 </div>
 
-                <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-gray-500 text-sm">© 2025 Jobistan Global. Built for the future of work.</p>
-                    <p className="text-gray-600 text-xs">Designed with ❤️ for Builders.</p>
+                {/* Social Icons - Centered */}
+                <div className="flex justify-center gap-4 mb-16">
+                    {[Twitter, Linkedin, Github, Facebook, Instagram].map((Icon, i) => (
+                        <div key={i} className="p-3 bg-card rounded-full border border-border hover:border-brand-primary hover:text-brand-primary text-muted-foreground transition-all cursor-pointer shadow-sm hover:shadow-md">
+                            <Icon className="w-5 h-5" />
+                        </div>
+                    ))}
+                </div>
+
+            </div>
+
+            {/* BIG TEXT BRANDING */}
+            <div className="w-full overflow-hidden leading-none select-none pointer-events-none">
+                <h1 className="text-[18vw] md:text-[22vw] font-[900] text-center text-muted-foreground/10 tracking-tighter -mb-8 md:-mb-16">
+                    JOBISTAN
+                </h1>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="container mx-auto px-4 md:px-6 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-medium text-muted-foreground">
+                <p>© 2025 Jobistan Global. All rights reserved.</p>
+                <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                    <span>All systems operational</span>
                 </div>
             </div>
         </footer>

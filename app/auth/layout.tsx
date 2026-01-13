@@ -31,9 +31,6 @@ export default function AuthLayout({
                         Discover the unseen <br /> <span className="text-brand-primary">tech talent.</span>
                     </h1>
                     <div className="relative">
-                        <div className="text-9xl font-black text-brand-primary/5 absolute -top-20 -left-20 animate-pulse">
-                            HIRE
-                        </div>
                         <p className="text-xl text-muted-foreground relative z-10">
                             Join 500+ global companies hiring pre-vetted interns and juniors faster than ever before.
                         </p>
@@ -41,7 +38,7 @@ export default function AuthLayout({
                 </div>
 
                 {/* Decorative Grid */}
-                <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#008ae6_1px,transparent_1px)] [background-size:24px_24px]"></div>
+                <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#008ae6_1px,transparent_1px)] bg-size-[24px_24px]"></div>
             </div>
         </div>
     );

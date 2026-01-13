@@ -12,7 +12,7 @@ import {
 
 export function Navbar() {
     const navLinks = [
-        { href: "#", label: "Jobs" },
+        { href: "jobs", label: "Jobs" },
         { href: "#", label: "Companies" },
         { href: "#", label: "Resources" },
     ];
@@ -62,21 +62,23 @@ export function Navbar() {
                                 <Link href="/" className="flex items-center gap-2 mb-4">
                                     <Logo />
                                 </Link>
-                                <div className="flex flex-col gap-4">
+                                <div className="flex flex-col gap-4 border-y py-5">
                                     {navLinks.map((link) => (
                                         <Link
                                             key={link.label}
                                             href={link.href}
-                                            className="text-lg font-medium text-foreground hover:text-brand-primary transition-colors"
+                                            className="text-3xl font-medium text-foreground hover:text-brand-primary transition-colors"
                                         >
                                             {link.label}
                                         </Link>
                                     ))}
                                 </div>
-                                <div className="h-px bg-border my-2" />
+                                {/* <div className="h-px bg-border my-2" /> */}
                                 <div className="flex flex-col gap-4">
-                                    <Link href="/auth/login" className="text-lg font-medium text-foreground hover:text-brand-primary transition-colors">
-                                        Login
+                                    <Link href="/auth/login">
+                                        <Button variant={"secondary"} className="w-full">
+                                            Login
+                                        </Button>
                                     </Link>
                                     <Link href="/auth/signup">
                                         <Button className="w-full">
